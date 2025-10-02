@@ -1,0 +1,89 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+    font-family: Arial, sans-serif;
+}
+
+.page {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: black;
+    color: white;
+    text-align: center;
+}
+
+.gradient-text {
+    font-size: 3em;
+    background: linear-gradient(90deg, #8e2de2, #4a00e0, #00d2ff);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0 0 40px 0;
+    animation: gradientMove 5s ease infinite;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+#changingText {
+    font-size: 2em;
+    color: white;
+    min-height: 2.5em;
+    margin-bottom: 20px;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 1.2em;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #8e2de2, #4a00e0, #00d2ff);
+    color: white;
+    cursor: pointer;
+    transition: transform 0.2s;
+    margin-top: 30px;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+.photo, .cover {
+    width: auto;
+    height: 60vh;
+    object-fit: cover;
+    margin-bottom: 20px;
+    border-radius: 15px;
+}
+
+#page2 h2, .song-title {
+    font-size: 2em;
+    margin-bottom: 15px;
+    color: #00d2ff;
+}
+
+#page2 p {
+    font-size: 1.2em;
+    max-width: 700px;
+    line-height: 1.6;
+    color: white;
+}
+
+/* Fade-in animation */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1s ease-out, transform 1s ease-out;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
